@@ -26,29 +26,29 @@
 <style>
   /* Grounds match the site's page color in each theme, so the frame doesn't
      read as a box set into the page. */
+  /* Dec 2026: the site's current palette (tokens.css), replacing the
+     oxblood and powder-blue of the previous theme. */
   :root {
-    --ground: #3A0810;
-    --surface: #3A0810;
-    --stage-in: #4A121C;
-    --stage-out: #25060B;
-    --ink: #F2EFE9;
-    --muted: #9A8288;
-    --print: #A6C8E8;
-    --ember: #E8704A;
-    --border: rgba(242,239,233,0.14);
+    --ground: #0F1218;
+    --surface: #161B24;
+    --stage-in: #161B24;
+    --stage-out: #090B10;
+    --ink: #ECE9F0;
+    --muted: #98A0AE;
+    --print: #F04A2E;
+    --ember: #F46A52;
+    --border: rgba(236,233,240,0.13);
   }
-  /* The negative print, same as the site's light theme: powder-blue ground,
-     oxblood ink. */
   html[data-theme="light"] {
-    --ground: #D7E3EE;
-    --surface: #C5D6E6;
-    --stage-in: #D2E0EC;
-    --stage-out: #B4C8DB;
-    --ink: #2A0E13;
-    --muted: #515C69;
-    --print: #6B1621;
-    --ember: #C8492A;
-    --border: rgba(42,14,19,0.17);
+    --ground: #ECEEF1;
+    --surface: #E2E5EA;
+    --stage-in: #E2E5EA;
+    --stage-out: #DADEE4;
+    --ink: #16181D;
+    --muted: #5A5F69;
+    --print: #C42D22;
+    --ember: #D2452F;
+    --border: rgba(22,24,29,0.14);
   }
   * { box-sizing: border-box; }
   body {
@@ -227,18 +227,18 @@
   // disappears.
   const LIGHT = document.documentElement.getAttribute('data-theme') === 'light';
   const P = LIGHT ? {
-    line: '#2A0E13', accent: '#6B1621', ember: '#C8492A', muted: '#515C69',
-    dab: '42,14,19',
-    dish: 'rgba(42,14,19,0.16)', stick: 'rgba(42,14,19,0.6)', holder: 'rgba(42,14,19,0.3)',
-    back: ['#D2E0EC', '#C5D6E6', '#B4C8DB'], rule: 'rgba(42,14,19,0.12)', type: 'rgba(42,14,19,0.34)',
+    line: '#16181D', accent: '#C42D22', ember: '#D2452F', muted: '#5A5F69',
+    dab: '22,24,29',
+    dish: 'rgba(22,24,29,0.16)', stick: 'rgba(22,24,29,0.6)', holder: 'rgba(22,24,29,0.3)',
+    back: ['#E2E5EA', '#ECEEF1', '#DADEE4'], rule: 'rgba(22,24,29,0.12)', type: 'rgba(22,24,29,0.34)',
     hazeSmoke: [-0.45, -0.55, -0.5], hazeGlow: [0.3, -0.12, -0.22],
     puff: [0.16, 0.05, 0.07], puffAdditive: false, puffOpacity: 0.55,
-    solidDish: '#2A0E13', solidStick: '#2A0E13', solidOpacity: 0.35,
+    solidDish: '#16181D', solidStick: '#16181D', solidOpacity: 0.35,
   } : {
-    line: '#F2EFE9', accent: '#A6C8E8', ember: '#E8704A', muted: '#9A8288',
-    dab: '232,227,215',
+    line: '#ECE9F0', accent: '#F04A2E', ember: '#F46A52', muted: '#98A0AE',
+    dab: '236,233,240',
     dish: 'rgba(235,235,235,0.4)', stick: 'rgba(166,166,166,0.65)', holder: 'rgba(235,235,235,0.5)',
-    back: ['#4A121C', '#3A0810', '#25060B'], rule: 'rgba(242,239,233,0.12)', type: 'rgba(242,239,233,0.30)',
+    back: ['#161B24', '#0F1218', '#090B10'], rule: 'rgba(236,233,240,0.12)', type: 'rgba(236,233,240,0.30)',
     hazeSmoke: [0.62, 0.72, 0.82], hazeGlow: [0.91, 0.44, 0.29],
     puff: [0.78, 0.83, 0.9], puffAdditive: true, puffOpacity: 1,
     solidDish: '#EBEBEB', solidStick: '#A6A6A6', solidOpacity: 1,
