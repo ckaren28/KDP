@@ -62,7 +62,17 @@
   h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
   .lede { margin: 0 0 28px; color: var(--muted); max-width: 780px; }
 
-  .grid { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; }
+  /* minmax(0,1fr): equal columns even when a child (the table) has a min width */
+  .grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card.wide { grid-column: 1 / -1; order: 10; margin-top: 18px; }
+  .grid.comparing .card[data-tool] { display: none; }
+  .grid.comparing .card[data-tool].pick-a { display: flex; order: 1; }
+  .grid.comparing .card[data-tool].pick-b { display: flex; order: 2; }
+  .versus-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 26px; font-size: 15px; color: var(--muted); }
+  .versus-bar select { appearance: none; font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--print); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8A8A' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid var(--border); border-radius: 8px; padding: 10px 34px 10px 12px; cursor: pointer; }
+  .versus-bar select:focus-visible, .versus-bar button:focus-visible { outline: 2px solid var(--print); outline-offset: 2px; }
+  .versus-bar button { margin-left: auto; font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .versus-bar button:hover { border-color: var(--ink); }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 
   .card { display: flex; flex-direction: column; }
@@ -138,6 +148,7 @@
   .compare:focus-visible { outline: 2px solid var(--print); outline-offset: 2px; }
   .also { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .also b { color: var(--ink); font-weight: 500; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 </head>
@@ -146,9 +157,17 @@
   <h1>Incense, five ways</h1>
   <p class="lede">One subject, five tools, five different jobs. These aren't the same picture drawn five times. Each panel is the thing its tool is actually for, which is why they look nothing like each other.</p>
 
-  <div class="grid">
+  <div class="versus-bar" id="versusBar">
+    <span>Compare</span>
+    <label><span class="sr-only">First tool</span><select id="pickA"></select></label>
+    <span>with</span>
+    <label><span class="sr-only">Second tool</span><select id="pickB"></select></label>
+    <button type="button" id="showAll" aria-pressed="false">Show all five</button>
+  </div>
+
+  <div class="grid comparing" id="panels">
     <!-- 1. SVG -->
-    <section class="card">
+    <section class="card" data-tool="svg">
       <h2>SVG</h2>
       <p class="job">For diagrams: sharp at any size, and every part is a thing you can point at.</p>
       <div class="stage" id="svgStage" tabindex="0" role="img" aria-label="A labeled diagram of an incense stick in a holder on a dish. Hover or focus a part to name it."></div>
@@ -161,7 +180,7 @@
     </section>
 
     <!-- 2. Canvas 2D -->
-    <section class="card">
+    <section class="card" data-tool="canvas">
       <h2>Canvas 2D</h2>
       <p class="job">For painting: every mark stays where it lands, and the page never remembers how many.</p>
       <div class="stage grab" id="inkStage" tabindex="0" role="img" aria-label="Smoke staining the page as it rises, building up a drawing. Drag to waft it."></div>
@@ -173,7 +192,7 @@
     </section>
 
     <!-- 3. WebGL -->
-    <section class="card">
+    <section class="card" data-tool="webgl">
       <h2>WebGL</h2>
       <p class="job">For effects on every pixel: the hot smoke bends whatever is behind it.</p>
       <div class="stage" id="hazeStage" tabindex="0" role="img" aria-label="Heat haze rising from an incense stick, bending the writing behind it."></div>
@@ -185,7 +204,7 @@
     </section>
 
     <!-- 4. Three.js -->
-    <section class="card">
+    <section class="card" data-tool="three">
       <h2>Three.js</h2>
       <p class="job">For real 3D: a scene with depth that you can walk around.</p>
       <div class="stage grab" id="orbitStage" tabindex="0" role="img" aria-label="The incense stick, holder and dish in 3D with smoke rising. Drag, or use the arrow keys, to orbit."></div>
@@ -197,7 +216,7 @@
     </section>
 
     <!-- 5. GSAP -->
-    <section class="card">
+    <section class="card" data-tool="gsap">
       <h2>GSAP</h2>
       <p class="job">For choreography: not a way of drawing, a way of ordering what happens when.</p>
       <div class="stage" id="lightStage" role="img" aria-label="The lighting of the incense, as a sequence: the match arrives, flares, the ember catches, and the first smoke rises."></div>
@@ -209,7 +228,7 @@
     </section>
 
     <!-- Notes -->
-    <section class="card">
+    <section class="card wide">
       <h2>The short version</h2>
       <p class="job">What each one is for, side by side.</p>
       <div class="compare" role="region" aria-label="What each tool is for" tabindex="0">
@@ -230,6 +249,35 @@
     </section>
   </div>
 </main>
+<script>
+// Pick two tools and see their panels side by side. "Show all five" turns
+// the comparison off. Panels resize themselves when shown (ResizeObserver).
+(() => {
+  const TOOLS = [['svg','SVG'],['canvas','Canvas 2D'],['webgl','WebGL'],['three','Three.js'],['gsap','GSAP']];
+  const grid = document.getElementById('panels');
+  const A = document.getElementById('pickA'), B = document.getElementById('pickB');
+  const all = document.getElementById('showAll');
+  for (const sel of [A, B]) for (const [v, n] of TOOLS) sel.add(new Option(n, v));
+  A.value = 'canvas'; B.value = 'three';
+  let prevA = A.value, prevB = B.value;
+  const paint = () => {
+    grid.querySelectorAll('.card[data-tool]').forEach((c) => {
+      c.classList.toggle('pick-a', c.dataset.tool === A.value);
+      c.classList.toggle('pick-b', c.dataset.tool === B.value);
+    });
+  };
+  const compare = (on) => {
+    grid.classList.toggle('comparing', on);
+    all.setAttribute('aria-pressed', String(!on));
+    all.textContent = on ? 'Show all five' : 'Compare two';
+  };
+  // Choosing the tool already on the other side swaps the two.
+  A.addEventListener('change', () => { if (A.value === B.value) B.value = prevA; prevA = A.value; prevB = B.value; paint(); compare(true); });
+  B.addEventListener('change', () => { if (B.value === A.value) A.value = prevB; prevA = A.value; prevB = B.value; paint(); compare(true); });
+  all.addEventListener('click', () => compare(!grid.classList.contains('comparing')));
+  paint();
+})();
+</script>
 
 <script>
 (() => {
