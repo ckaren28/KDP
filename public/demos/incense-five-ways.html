@@ -83,7 +83,10 @@
     text-transform: uppercase;
     color: var(--print);
   }
-  .job { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .job { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  /* Two lines reserved, so side-by-side stages start at the same height. */
+  .card[data-tool] .job { min-height: calc(2 * 1.55em); }
+  @media (max-width: 800px) { .card[data-tool] .job { min-height: 0; } }
   .stage {
     position: relative;
     width: 100%;
