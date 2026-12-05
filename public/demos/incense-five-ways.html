@@ -66,14 +66,6 @@
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 
   .card { display: flex; flex-direction: column; }
-  .card.wide { grid-column: 1 / -1; }
-  /* Five tools don't fill a two-column grid: GSAP takes a full row, stage on
-     one side, its controls and notes on the other, so no panel sits alone. */
-  .card.split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-  .split-text { display: flex; flex-direction: column; }
-  @media (max-width: 800px) { .card.split { grid-template-columns: 1fr; } .split-text { order: -1; } }
-  .card.wide:not(.split) { margin-top: 28px; }
-  @media (max-width: 640px) { .versus { grid-template-columns: 1fr 1fr; column-gap: 14px; } .vs-cell { font-size: 14px; } }
   .card h2 {
     margin: 0 0 2px;
     font: 11px/1 ui-monospace, monospace;
@@ -135,13 +127,6 @@
   .embedded, .embedded body { overflow: hidden; }
   .embedded body { padding: 28px 24px 32px; }
   .embedded h1, .embedded .lede { display: none; }
-  .versus { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 18px; }
-  .vs-pick select { width: 100%; appearance: none; font: inherit; font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--print); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8A8A' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid var(--border); border-radius: 8px; padding: 12px 36px 12px 14px; cursor: pointer; }
-  .vs-pick select:focus-visible { outline: 2px solid var(--print); outline-offset: 2px; }
-  .vs-label { grid-column: 1 / -1; margin: 22px 0 8px; font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
-  .vs-cell { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
-  .vs-cell.catch { color: var(--muted); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .compare { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; }
   .compare table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; min-width: 640px; }
   .compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); }
@@ -151,7 +136,7 @@
   .compare td { color: var(--ink); }
   .compare td:last-child { color: var(--muted); }
   .compare:focus-visible { outline: 2px solid var(--print); outline-offset: 2px; }
-  .also { margin-top: 28px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .also { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .also b { color: var(--ink); font-weight: 500; }
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -212,59 +197,35 @@
     </section>
 
     <!-- 5. GSAP -->
-    <section class="card wide split">
-      <div class="split-stage">
-        <div class="stage" id="lightStage" role="img" aria-label="The lighting of the incense, as a sequence: the match arrives, flares, the ember catches, and the first smoke rises."></div>
+    <section class="card">
+      <h2>GSAP</h2>
+      <p class="job">For choreography: not a way of drawing, a way of ordering what happens when.</p>
+      <div class="stage" id="lightStage" role="img" aria-label="The lighting of the incense, as a sequence: the match arrives, flares, the ember catches, and the first smoke rises."></div>
+      <div class="row">
+        <button id="lightPlay" type="button">Play</button>
+        <input id="lightScrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through the lighting sequence">
       </div>
-      <div class="split-text">
-        <h2>GSAP</h2>
-        <p class="job">For choreography: not a way of drawing, a way of ordering what happens when.</p>
-        <div class="row">
-          <button id="lightPlay" type="button">Play</button>
-          <input id="lightScrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through the lighting sequence">
-        </div>
-        <p class="status" id="lightStatus">Loading GSAP.</p>
-      </div>
+      <p class="status" id="lightStatus">Loading GSAP.</p>
     </section>
 
     <!-- Notes -->
-    <section class="card wide">
+    <section class="card">
       <h2>The short version</h2>
-      <p class="job">Pick any two and compare them.</p>
-      <div class="versus" id="versus">
-        <label class="vs-pick"><span class="sr-only">First tool</span><select id="vsA"></select></label>
-        <label class="vs-pick"><span class="sr-only">Second tool</span><select id="vsB"></select></label>
-        <p class="vs-label">What it is</p>
-        <p class="vs-cell" data-col="A" data-key="is"></p><p class="vs-cell" data-col="B" data-key="is"></p>
-        <p class="vs-label">Reach for it when</p>
-        <p class="vs-cell" data-col="A" data-key="when"></p><p class="vs-cell" data-col="B" data-key="when"></p>
-        <p class="vs-label">The catch</p>
-        <p class="vs-cell catch" data-col="A" data-key="catch"></p><p class="vs-cell catch" data-col="B" data-key="catch"></p>
+      <p class="job">What each one is for, side by side.</p>
+      <div class="compare" role="region" aria-label="What each tool is for" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">What it is</th><th scope="col">Reach for it when</th><th scope="col">The catch</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SVG</th><td>Shapes the browser redraws at any size, each a real element</td><td>Diagrams, icons, charts: anything you label, click or read aloud</td><td>Every element costs; thousands of moving parts slow it down</td></tr>
+            <tr><th scope="row">Canvas 2D</th><td>One surface you paint onto</td><td>Marks that pile up: painting, trails, many particles</td><td>Forgets each mark once drawn, so nothing to click or read aloud</td></tr>
+            <tr><th scope="row">WebGL</th><td>Your own small program run on every pixel, on the GPU</td><td>Bending, blurring or lighting a whole image at speed</td><td>Low level: shaders to write and debug by hand</td></tr>
+            <tr><th scope="row">Three.js</th><td>WebGL with cameras, lights, materials and shapes supplied</td><td>A 3D scene you move around in</td><td>A sizable library to load for one effect</td></tr>
+            <tr><th scope="row">GSAP</th><td>Draws nothing; moves values over time</td><td>Sequencing, easing, a timeline you can scrub</td><td>Needs one of the four above to draw with</td></tr>
+          </tbody>
+        </table>
       </div>
-      <script>
-      // Pick any two tools and read them side by side, row by row.
-      (() => {
-        const TOOLS = {
-          'SVG': { is: 'Shapes the browser redraws at any size, each a real element.', when: 'Diagrams, icons, charts: anything you label, click or read aloud.', catch: 'Every element costs; thousands of moving parts slow it down.' },
-          'Canvas 2D': { is: 'One surface you paint onto.', when: 'Marks that pile up: painting, trails, many particles.', catch: 'Forgets each mark once drawn, so there is nothing to click or read aloud.' },
-          'WebGL': { is: 'Your own small program run on every pixel, on the GPU.', when: 'Bending, blurring or lighting a whole image at speed.', catch: 'Low level: shaders to write and debug by hand.' },
-          'Three.js': { is: 'WebGL with cameras, lights, materials and shapes supplied.', when: 'A 3D scene you move around in.', catch: 'A sizable library to load for one effect.' },
-          'GSAP': { is: 'Draws nothing; moves values over time.', when: 'Sequencing, easing, a timeline you can scrub.', catch: 'Needs one of the four renderers to draw with.' },
-        };
-        const names = Object.keys(TOOLS);
-        const A = document.getElementById('vsA'), B = document.getElementById('vsB');
-        for (const sel of [A, B]) for (const n of names) sel.add(new Option(n, n));
-        A.value = 'SVG'; B.value = 'Canvas 2D';
-        const paint = () => document.querySelectorAll('#versus .vs-cell').forEach((c) => {
-          c.textContent = TOOLS[(c.dataset.col === 'A' ? A : B).value][c.dataset.key];
-        });
-        // Picking the tool already on the other side swaps the two.
-        let prevA = A.value, prevB = B.value;
-        A.addEventListener('change', () => { if (A.value === B.value) B.value = prevA; prevA = A.value; prevB = B.value; paint(); });
-        B.addEventListener('change', () => { if (B.value === A.value) A.value = prevB; prevA = A.value; prevB = B.value; paint(); });
-        paint();
-      })();
-      </script>
       <p class="also"><b>Also considered:</b> p5.js is Canvas 2D with a friendlier hand for sketching. Pixi is a 2D scene on the GPU, between WebGL and Three.js. D3 is SVG driven by data. None changes the argument, so none earns a panel.</p>
     </section>
   </div>
