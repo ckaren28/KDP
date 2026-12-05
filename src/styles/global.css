@@ -356,3 +356,4 @@ figure.stage .device-tablet .shot-scroll { border-radius: 14px; }
   color-scheme: light;
 }
 .standalone-min.flush { padding: 0; overflow: hidden; }
+.standalone-min.dark { background: #0a0a0a; color: #f2f2f2; color-scheme: dark; }
