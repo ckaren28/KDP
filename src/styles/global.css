@@ -330,3 +330,29 @@ figure.stage .device-tablet .shot-scroll { border-radius: 14px; }
 .xfade img + img { animation: xfade 9s ease-in-out infinite; }
 @keyframes xfade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .xfade img + img { animation: none; opacity: 0; } }
+
+/* Dec 2026: Lab tools look like standalone projects, not the site (her call).
+   One minimal look for now: white paper, black ink, system sans, hairlines.
+   Redefining the site tokens inside the wrapper restyles the tool without
+   touching its own CSS. */
+.standalone-min {
+  --black: #111111;
+  --text-body: #111111;
+  --muted: #707070;
+  --border: #e4e4e4;
+  --off-white: #ffffff;
+  --warm-white: #ffffff;
+  --secondary-bg: #f4f4f4;
+  --sienna: #111111;
+  --hover-sweep: #f0f0f0;
+  --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --stretch-display: normal;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--font-body);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 40px);
+  color-scheme: light;
+}
+.standalone-min.flush { padding: 0; overflow: hidden; }
