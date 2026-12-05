@@ -130,7 +130,7 @@ const architectureBySlug: Record<string, {
 const architecture = architectureBySlug[slug];
 const showArchitecture = !!architecture_diagram || !!architecture;
 const showMuseumOverviewVisual = slug === "museum-label-generator";
-const showGarmentToolPreview = slug === "garment-construction-decoder";
+const showGarmentToolPreview = slug === "garment-construction-decoder" && !(tool_on_top && (live_url || live_embed_url)); // the real tool is on top, so no mock preview
 
 // Tab visibility, so a tab only renders if it has content to show
 const hasHowItWorks = !!(

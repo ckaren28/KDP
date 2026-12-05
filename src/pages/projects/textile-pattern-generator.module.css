@@ -320,9 +320,7 @@
 
 /* ── MOCKUP SECTION ── */
 .mockup-section {
-  margin-top: 80px;
-  padding-top: 48px;
-  border-top: 1px solid var(--border);
+  margin-top: 0;
 }
 .mockup-label {
   display: block;
@@ -399,7 +397,7 @@
     height: auto;
   }
 
-  .mockup-section { margin-top: 56px; padding-top: 36px; }
+  .mockup-section { margin-top: 0; }
 
   /* Three mockups go straight from three-up to stacked, with no two-up stage.
      Two columns for three items leaves the tote orphaned on its own row, and a

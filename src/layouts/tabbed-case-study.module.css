@@ -21,9 +21,7 @@
 
 /* ── PAGE HEADER ── */
 .page-header {
-  margin-bottom: 4rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 3.5rem;
 }
 
 .page-header:has(.page-cover) {
@@ -121,8 +119,6 @@
    filed behind a "Try it" tab. The rule below it separates doing from reading. */
 .tool-stage {
   margin-bottom: 4rem;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid var(--border);
 }
 
 .tool-stage > .prose > :first-child {
