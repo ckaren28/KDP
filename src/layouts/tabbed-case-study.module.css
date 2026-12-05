@@ -789,3 +789,54 @@
 @media (max-width: 480px) {
   .prose :global(.image-grid--flats) { grid-template-columns: 1fr; }
 }
+
+/* ── Dec 2026: match the main case studies (experience pages) ──
+   Her call: the Overview / How it works tabs and cards should look like the
+   rest of the portfolio. So: no boxed cards, serif section headings over
+   plain body text, rounded pill tags, tabs styled like the case-study side
+   menu (muted text, tomato marker on the active one), no divider rules. */
+.tag {
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: var(--text-body);
+  font-size: var(--fs-200);
+}
+.tab-btn { padding: 12px 0 11px; margin-right: 28px; }
+.tab-btn[data-active] { border-bottom-color: var(--sienna); }
+.overview-grid { grid-template-columns: 1fr; gap: 0; max-width: 68ch; }
+.overview-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 2.75rem;
+}
+.card-label,
+.section-label {
+  font-family: var(--font-display); font-stretch: var(--stretch-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--black);
+  margin: 0 0 14px;
+}
+.card-body {
+  font-size: var(--fs-400);
+  line-height: 1.8;
+  font-weight: 400;
+}
+.hw-section { border-bottom: 0; padding: 0 0 3.5rem; }
+.hw-title {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+.hw-intro { font-size: var(--fs-400); line-height: 1.8; max-width: 68ch; }
+.decisions-list li { border-bottom: 0; padding: 0.5rem 0 0.5rem 1.25rem; }
+.decisions-list li::before { top: 1.05em; }
+.prose-wrap { border-top: 0; }
+.prose :global(h2) { border-top: 0; padding-top: 0; }
+.prose :global(hr) { border-top: 0; }
