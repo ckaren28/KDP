@@ -127,6 +127,17 @@
   .embedded, .embedded body { overflow: hidden; }
   .embedded body { padding: 28px 24px 32px; }
   .embedded h1, .embedded .lede { display: none; }
+  .compare { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; min-width: 640px; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare thead th { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+  .compare tbody th { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--print); white-space: nowrap; }
+  .compare td { color: var(--ink); }
+  .compare td:last-child { color: var(--muted); }
+  .compare:focus-visible { outline: 2px solid var(--print); outline-offset: 2px; }
+  .also { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .also b { color: var(--ink); font-weight: 500; }
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 </head>
@@ -200,17 +211,22 @@
     <!-- Notes -->
     <section class="card">
       <h2>The short version</h2>
-      <p class="job">What each one is for, in a sentence.</p>
-      <div class="notes" style="margin-top:0">
-        <ul>
-          <li><b>SVG:</b> shapes the browser redraws at any size, each one a real element you can label, style, click and read aloud. Diagrams, icons, charts.</li>
-          <li><b>Canvas 2D:</b> one surface you paint onto. Perfect when marks accumulate, and it forgets each one the moment it's drawn, so ten thousand strokes cost no more than ten.</li>
-          <li><b>WebGL:</b> your own small program run on every pixel, in parallel. The only practical way to bend, blur or light a whole image at speed.</li>
-          <li><b>Three.js:</b> WebGL with the hard parts supplied: cameras, lights, materials, shapes, and puffs that turn to face you.</li>
-          <li><b>GSAP:</b> a different axis entirely. It draws nothing. It moves values over time, with easing, sequencing and a timeline you can scrub, over any of the four above.</li>
-        </ul>
-        <p><b>Also considered:</b> p5.js is Canvas 2D with a friendlier hand for sketching. Pixi sits between WebGL and Three.js, a 2D scene graph on the GPU. D3 is SVG driven by data. None of them changes the argument, so none of them earns a panel.</p>
+      <p class="job">What each one is for, side by side.</p>
+      <div class="compare" role="region" aria-label="What each tool is for" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">What it is</th><th scope="col">Reach for it when</th><th scope="col">The catch</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SVG</th><td>Shapes the browser redraws at any size, each a real element</td><td>Diagrams, icons, charts: anything you label, click or read aloud</td><td>Every element costs; thousands of moving parts slow it down</td></tr>
+            <tr><th scope="row">Canvas 2D</th><td>One surface you paint onto</td><td>Marks that pile up: painting, trails, many particles</td><td>Forgets each mark once drawn, so nothing to click or read aloud</td></tr>
+            <tr><th scope="row">WebGL</th><td>Your own small program run on every pixel, on the GPU</td><td>Bending, blurring or lighting a whole image at speed</td><td>Low level: shaders to write and debug by hand</td></tr>
+            <tr><th scope="row">Three.js</th><td>WebGL with cameras, lights, materials and shapes supplied</td><td>A 3D scene you move around in</td><td>A sizable library to load for one effect</td></tr>
+            <tr><th scope="row">GSAP</th><td>Draws nothing; moves values over time</td><td>Sequencing, easing, a timeline you can scrub</td><td>Needs one of the four above to draw with</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="also"><b>Also considered:</b> p5.js is Canvas 2D with a friendlier hand for sketching. Pixi is a 2D scene on the GPU, between WebGL and Three.js. D3 is SVG driven by data. None changes the argument, so none earns a panel.</p>
     </section>
   </div>
 </main>
@@ -225,7 +241,7 @@
   // Colors the panels paint with, per theme. Light is the negative: dark ink and
   // dark smoke on the powder-blue ground, since light smoke on a light ground
   // disappears.
-  const LIGHT = document.documentElement.getAttribute('data-theme') === 'light';
+  const LIGHT = false; // Dec 2026: this piece is always dark, whatever the site theme
   const P = LIGHT ? {
     line: '#16181D', accent: '#C42D22', ember: '#D2452F', muted: '#5A5F69',
     dab: '22,24,29',
